@@ -1,0 +1,8 @@
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const http=require('node:http'), fs=require('node:fs/promises'),path=require('node:path');
+(async()=>{
+const html=await fs.readFile(path.join(process.env.SDK_EXAMPLE || 'examples/independent-app','index.html'));
+for(const root of [process.env.SDK_EXAMPLE || 'examples/independent-app',process.env.SDK_SECOND_CONSUMER || '/tmp/worlddream-sdk-consumer-b']){
+const server=http.createServer(async(req,res)=>{try {const pathname=new URL(req.url,'http://localhost').pathname;const data=pathname==='/'?html:await fs.readFile(path.join(root,pathname));res.setHeader('Content-Type',pathname.endsWith('.js')?'text/javascript':pathname.endsWith('.css')?'text/css':'text/html');res.end(data);}catch {res.statusCode=404;res.end();}});await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE,headless:true});const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.goto('http://127.0.0.1:'+server.address().port);await page.waitForFunction(()=>window.sdkReady);if(await page.locator('.room-speaker').count()!==1)throw Error('render failed');if(!await page.locator('.room-speaker').getAttribute('aria-label').then(x=>x.includes('Microphone on')))throw Error('state failed');await page.click('#destroy');if(await page.locator('.room-speaker').count())throw Error('destroy failed');if(errors.length)throw Error(errors.join());console.log('PASS packaged browser render/update/destroy '+root);await browser.close();await new Promise(r=>server.close(r));}
+})();

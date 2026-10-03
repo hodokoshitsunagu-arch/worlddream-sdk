@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Independent SDK Room</title>
+<link rel="stylesheet" href="/node_modules/@worlddream/sdk/ui/style.css">
+<script>
+const discordSurface=new URLSearchParams(location.search).has('frame_id')&&new URLSearchParams(location.search).has('platform');
+const prefix=discordSurface?'/.proxy':'';
+document.querySelector('link[rel=stylesheet]').href=prefix+'/node_modules/@worlddream/sdk/ui/style.css';
+const map=document.createElement('script');map.type='importmap';map.textContent=JSON.stringify({imports:Object.fromEntries(['auth','room','voice','ui'].map(name=>['@worlddream/sdk/'+name,prefix+'/node_modules/@worlddream/sdk/'+name+'/index.js']).concat([['livekit-client',prefix+'/node_modules/livekit-client/dist/livekit-client.esm.mjs']]))});document.head.append(map);
+</script>
+<main><h1>Independent SDK Room</h1><p id="status" role="status"></p><div id="login"></div><button id="logout">Sign out</button><form id="entry"><label>Room name <input id="name" value="Example room"></label><button>Create private room</button></form><form id="join"><label>Room code <input id="code" maxlength="4"></label><button>Join</button></form><button id="leave">Leave room</button><div id="room"></div></main><script type="module">await import((discordSurface?'/.proxy':'')+'/app.js');</script></html>

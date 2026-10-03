@@ -1,0 +1,20 @@
+{
+  "js/room-speaker-strip.js": "c5eb1dae305f1d064e3246cd84fa2135d056b10d34626411b9c1736bb580fc03",
+  "js/room-speaker-layout.js": "5af8fcc6b0c66c5e7efd8286d42b3fce9c110272b725acd5c628fc31ccd3591a",
+  "js/room-listener-rail.js": "a23822a18c5fc47e78bc4f6f9d3da6c699503595d8aef694310ca084fce8b398",
+  "js/room-interaction-surface.js": "7d9a92b97956f26643ba609a316444a8b2a76e3dd3d5df37ae1a774ab0363bd9",
+  "js/room-chrome-controls.js": "4d7d39719b017dbee71f8210fc56a11cd0d09a860889b6948c290563d93851ce",
+  "js/voice-provider.js": "42913579216674869c8d507d91346ec909cc543739d81b0c2d6a86f54f00c314",
+  "js/voice-session.js": "b4174bf3e578cc09d2bc4ae4dad7ae09f862dd82d873827f7faa77eaecceca49",
+  "server/room.mjs": "65c931fc6f330fccdaf8d087b13ade0f390dd344579c82a90c79feafb5d85b76",
+  "server/room-store.mjs": "7a3c550cd97f6973c9ac7b7b162eab26aba9158e8412036b042b863e5b4fd009",
+  "server/room-transport.mjs": "871001f4d02d93d2e1526ebf4c3ab7638c8b9402324aa47bab6838d7693f224d",
+  "server/room-handoff.mjs": "666ae547e2d6a1f940e03ca9a949ec9997c7ed4b286c4d0c0472e36bb1df14f9",
+  "server/room-policy.mjs": "6167f2415886053fd54947751ecd7aaf96f9d5f942f25fcb6ebd9156ab86c4b3",
+  "server/media-service.mjs": "557bd56de4178def5222fe245db33d63ca24e3eed6d7d0a96ca7a27c14193222",
+  "server/wsock.mjs": "6e31a59c1de0ca6836a32c4b4a1678ce2c59ec055122f7d8d305d33ca2df88e5",
+  "js/room-client.js": "ca65f5b071436d23af6a75bce62b1a85215128c980e57583ea8d0a742f5c8e76",
+  "js/random-id.js": "f170823d476768e0f4ae6a8770cc85e174625591f4fd3670a6b0ac50ab6c15b9",
+  "server/account-store.mjs": "e835503bca9f8bfc4316e9d74fe29391ebaa5aef86335f793be9f165f2d66f58",
+  "server/control-connections.mjs": "ef89369a9507bb5e67a52efb704a5fccf24c2591de41687943c8261616c34836"
+}

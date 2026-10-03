@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="/sdk/ui/style.css"><div id="room"></div><script type="module">
+import { RoomClient } from '/sdk/room/index.js';
+import { VoiceSession, LiveKitVoiceProvider } from '/sdk/voice/index.js';
+import { RoomChrome } from '/sdk/ui/index.js';
+const rooms=[]; window.fakeRooms=rooms;
+const events=Object.fromEntries(['Reconnecting','Reconnected','Disconnected','AudioPlaybackStatusChanged','MediaDevicesError','TrackSubscribed','TrackUnsubscribed','ActiveSpeakersChanged'].map(x=>[x,x]));
+class MediaRoom {
+ constructor(){this.listeners=new Map();this.connected=false;this.mic=false;this.canPlaybackAudio=true;this.localParticipant={setMicrophoneEnabled:async enabled=>{this.mic=enabled;}};rooms.push(this);}
+ on(name,fn){this.listeners.set(name,fn);return this;}
+ async connect(){this.connected=true;const track={kind:'audio',sid:'fixture',attach(element){element.play=async()=>{};},detach(){}};this.listeners.get('TrackSubscribed')?.(track);}
+ async startAudio(){}
+ disconnect(){this.connected=false;}
+ removeAllListeners(){this.listeners.clear();}
+}
+const sdk={Room:MediaRoom,RoomEvent:events};
+window.failures=[];
+let voice;
+const chrome=new RoomChrome({container:document.querySelector('#room'),onMicRole:(id,on)=>client.setMicRole(id,on),onChat:t=>client.sendChat(t),onError:e=>failures.push(e.code||e.message),onVoiceAction:async action=>{
+ if(action==='playback')await voice.activatePlayback();
+ if(action==='microphone-on')await voice.setMicrophoneIntent(true);
+ if(action==='microphone-off')await voice.setMicrophoneIntent(false);
+}});
+const client=new RoomClient({onEvent:e=>{if(e.type==='room.snapshot'){chrome.update(e,voice.state);void voice.sync(e);}if(e.type==='room.chat')chrome.appendMessage({name:e.message.from,text:e.message.text});}});
+voice=new VoiceSession({client,providerFactory:({authorize})=>new LiveKitVoiceProvider({authorize,loadSdk:async()=>sdk}),onState:s=>{window.voiceState=s;if(client.snapshot)chrome.update(client.snapshot,s);}});
+window.fixture={client,voice,chrome,enter:intent=>client.enter(intent),close:async()=>{await voice.close();client.close();chrome.destroy();}};
+window.ready=true;
+</script>

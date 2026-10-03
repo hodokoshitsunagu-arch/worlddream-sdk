@@ -1,0 +1,12 @@
+import { createAuthClient, mountLoginPicker } from '@worlddream/sdk/auth';
+import { createAuthHttp, openAccountStore, createConfiguredProviders } from '@worlddream/sdk/server/auth';
+import { RoomClient } from '@worlddream/sdk/room';
+import { VoiceSession } from '@worlddream/sdk/voice';
+import { RoomChrome } from '@worlddream/sdk/ui';
+import { createRoomServer } from '@worlddream/sdk/server/room';
+import { createMediaServiceFromEnv } from '@worlddream/sdk/server/voice';
+const client = new RoomClient({ onEvent: event => void event });
+const voice = new VoiceSession({ client });
+const chrome = new RoomChrome({container:document.body,onChat:text=>client.sendChat(text)});
+chrome.destroy(); void voice.close();
+void [createAuthClient,mountLoginPicker,createAuthHttp,openAccountStore,createConfiguredProviders,createRoomServer,createMediaServiceFromEnv];

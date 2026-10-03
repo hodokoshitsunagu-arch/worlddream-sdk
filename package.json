@@ -1,0 +1,63 @@
+{
+  "name": "@worlddream/sdk",
+  "version": "0.1.0-alpha.5",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "auth",
+    "room",
+    "voice",
+    "ui",
+    "server",
+    "docs",
+    "README.md",
+    "CONTEXT.md",
+    "!docs/protection-baseline.json",
+    "!docs/execution.md"
+  ],
+  "exports": {
+    "./ui": {
+      "types": "./ui/index.d.ts",
+      "import": "./ui/index.js"
+    },
+    "./ui/style.css": "./ui/style.css",
+    "./voice": {
+      "types": "./voice/index.d.ts",
+      "import": "./voice/index.js"
+    },
+    "./auth": {
+      "types": "./auth/index.d.ts",
+      "import": "./auth/index.js"
+    },
+    "./server/auth": {
+      "types": "./server/auth/index.d.ts",
+      "import": "./server/auth/index.mjs"
+    },
+    "./room": {
+      "types": "./room/index.d.ts",
+      "import": "./room/index.js"
+    },
+    "./server/room": {
+      "types": "./server/room/index.d.ts",
+      "import": "./server/room/index.js"
+    },
+    "./server/voice": {
+      "types": "./server/voice/index.d.ts",
+      "import": "./server/voice/index.js"
+    }
+  },
+  "dependencies": {
+    "livekit-client": "2.22.3",
+    "livekit-server-sdk": "2.19.0",
+    "pg": "8.23.0"
+  },
+  "scripts": {
+    "test": "node --test test/*test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "typescript": "5.8.3"
+  }
+}

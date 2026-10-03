@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@worlddream/sdk": "file:vendor/worlddream-sdk-0.1.0-alpha.5.tgz"
+  }
+}

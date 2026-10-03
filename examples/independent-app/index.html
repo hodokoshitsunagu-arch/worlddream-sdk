@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SDK packaged consumer</title><link rel="stylesheet" href="/node_modules/@worlddream/sdk/ui/style.css"><main class="wd-sdk"><h1>Packaged RC06 speaker strip</h1><div class="room-speakers" role="list"></div><button id="destroy">Destroy</button></main><script type="importmap">{"imports":{"@worlddream/sdk/ui":"/node_modules/@worlddream/sdk/ui/index.js"}}</script><script type="module">
+import { RoomSpeakerStrip } from '@worlddream/sdk/ui';
+const strip = new RoomSpeakerStrip({container:document.querySelector('.room-speakers'),language:'en'});
+strip.update({room:{members:[{id:'demo',name:'Packaged SDK',micRole:true,online:true,mediaState:'microphone-on'}]}});
+document.querySelector('#destroy').onclick=()=>strip.destroy();
+window.sdkReady=true;
+</script></html>

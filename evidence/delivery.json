@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0-alpha.5",
+  "sha256": "397f2b58ad88e96f33ecdf80bfb43c89c9ce4cf93423a28bc0e158f6031b3df6",
+  "artifact": "/Users/mark/.codex/worktrees/sdk-modularization/WorldDream/vendor/worlddream-sdk-0.1.0-alpha.5.tgz",
+  "sourceBranch": "codex/rc06-room-chrome-acceptance",
+  "sourceCommit": "4bcc2f44",
+  "candidateBranch": "codex/sdk-modularization",
+  "candidatePath": "/Users/mark/.codex/worktrees/sdk-modularization/WorldDream",
+  "sdkPath": "/Users/mark/Projects/worlddream-sdk",
+  "examplePath": "/Users/mark/Projects/worlddream-sdk-example",
+  "protectedBranch": "codex/md07-acceptance",
+  "protectedWrites": "none by this task; unrelated concurrent dirty-tree changes exist",
+  "gates": {
+    "engineering": "coordinator independently verified SDK01-SDK11 complete",
+    "controlledBrowser": "coordinator independently verified packaged example and candidate game/media/chrome",
+    "realSNS": "pending SDK12",
+    "livekitCloud": "pending SDK12",
+    "devicesAndHumanVisual": "pending SDK12",
+    "production": "not authorized"
+  },
+  "securityCorrections": [
+    "atomic session-bound identity linking replaces revoked/expired binding race",
+    "example configured embedded platform evidence/proxy and generation isolation",
+    "host blocks archived SDK tarballs as well as server modules and node_modules"
+  ],
+  "packagedRuntime": "alpha.5 runtime/schema/types byte-identical to alpha.4; documentation-only delta",
+  "commitsPushesDeployments": "none",
+  "exampleArtifact": "/Users/mark/Projects/worlddream-sdk-example/vendor/worlddream-sdk-0.1.0-alpha.5.tgz"
+}
