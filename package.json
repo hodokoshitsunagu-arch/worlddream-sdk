@@ -54,7 +54,8 @@
     "pg": "8.23.0"
   },
   "scripts": {
-    "test": "node --test test/*test.mjs"
+    "test": "node --test test/*test.mjs",
+    "pack:release": "node -e \"require('fs').mkdirSync('dist-pack',{recursive:true})\" && npm pack --pack-destination dist-pack"
   },
   "devDependencies": {
     "@types/node": "22.15.30",

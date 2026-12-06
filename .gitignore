@@ -5,3 +5,4 @@ node_modules/
 !.env.example
 .DS_Store
 docs/protection-baseline.json
+dist-pack/
