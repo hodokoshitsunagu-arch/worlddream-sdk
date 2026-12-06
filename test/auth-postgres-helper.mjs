@@ -50,7 +50,7 @@ export async function startTemporaryPostgres(name = 'worlddream-account-test') {
   run('pg_ctl', [
     '-D', data,
     '-l', log,
-    '-o', `-F -p ${port} -h 127.0.0.1`,
+    '-o', `-F -p ${port} -h 127.0.0.1 -c unix_socket_directories=`,
     '-w', 'start',
   ]);
   run('createdb', ['-h', '127.0.0.1', '-p', String(port), 'worlddream_test']);
