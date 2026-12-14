@@ -218,5 +218,76 @@ export function createWebProviders({ env = process.env, fetchImpl = fetch, now =
       } catch { return null; }
     },
   });
+  const baifanIssuer = (env.BAIFAN_ISSUER || '').trim().replace(/\/+$/, '');
+  const baifanClientId = env.BAIFAN_CLIENT_ID || '';
+  const baifanClientSecret = env.BAIFAN_CLIENT_SECRET || '';
+  const baifanVerifyIdToken = baifanIssuer && baifanClientId
+    ? oidcVerifier({
+        fetchImpl,
+        jwksUrl: `${baifanIssuer}/.well-known/jwks.json`,
+        issuers: [baifanIssuer],
+        clientId: baifanClientId,
+        now,
+      })
+    : null;
+  providers.set('baifan', {
+    clientId: baifanClientId,
+    enabled: () => allowlist.has('baifan') && !!baifanIssuer && !!baifanClientId,
+    authorize({ state, nonce, verifier, callbackUrl }) {
+      const url = new URL(`${baifanIssuer}/oauth/authorize`);
+      url.search = new URLSearchParams({
+        client_id: baifanClientId,
+        redirect_uri: callbackUrl,
+        response_type: 'code',
+        scope: 'openid profile characters:read games:report',
+        state,
+        nonce,
+        code_challenge: createHash('sha256').update(verifier).digest('base64url'),
+        code_challenge_method: 'S256',
+      });
+      return url.href;
+    },
+    async verify(evidence, context = {}) {
+      if (!baifanVerifyIdToken || evidence?.kind !== 'code' || !text(evidence.code)
+          || !context.callbackUrl || !context.nonce || !context.verifier) return null;
+      try {
+        const tokens = await json(fetchImpl, `${baifanIssuer}/oauth/token`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            grant_type: 'authorization_code',
+            code: evidence.code,
+            client_id: baifanClientId,
+            ...(baifanClientSecret ? { client_secret: baifanClientSecret } : {}),
+            redirect_uri: context.callbackUrl,
+            code_verifier: context.verifier,
+          }),
+        });
+        const claims = await baifanVerifyIdToken(tokens.id_token, context.nonce);
+        if (!claims) return null;
+        const resolved = profile(claims.sub, claims.name, claims.picture, 'Baifan');
+        if (!resolved) return null;
+        const characters = Array.isArray(claims.baifan_characters)
+          ? claims.baifan_characters
+              .filter((c) => c && typeof c.id === 'string' && typeof c.archetypeId === 'string')
+              .slice(0, 32)
+              .map((c) => ({
+                id: c.id,
+                archetypeId: c.archetypeId,
+                displayName: text(c.displayName).slice(0, 80) || c.archetypeId,
+              }))
+          : [];
+        return {
+          ...resolved,
+          platformContext: {
+            baifanIssuer,
+            baifanUserId: claims.sub,
+            baifanCharacters: characters,
+          },
+        };
+      } catch { return null; }
+    },
+  });
+
   return providers;
 }

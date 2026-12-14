@@ -46,7 +46,7 @@ export function createWebLogin({ providers, origin, allowLocalHttp = false,
       return Object.fromEntries([...providers].filter(([id]) => configured(id)).map(([id, p]) => [id, p.clientId]));
     },
     async handle(req, res, url) {
-      const match = /^\/auth\/(google|facebook|kakao|vk|line|discord|wechat)\/(start|cb)$/.exec(url.pathname);
+      const match = /^\/auth\/(baifan|google|facebook|kakao|vk|line|discord|wechat)\/(start|cb)$/.exec(url.pathname);
       if (!match) return false;
       const [, id, action] = match;
       if (!configured(id)) { res.writeHead(404); res.end(); return true; }
